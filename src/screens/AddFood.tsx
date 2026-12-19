@@ -1,3 +1,4 @@
+import { fillMicros, photoMatches } from '../lib/photo'
 import { useEffect, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { BarcodeDetector, prepareZXingModule } from 'barcode-detector/ponyfill'
@@ -242,6 +243,8 @@ function ScanTab({ onPick }: { onPick: (f: FoodItem) => void }) {
 /* ---------------- Photo AI ---------------- */
 
 interface EditablePhotoItem extends PhotoItem {
+  matches: FoodItem[]
+  choice: number
   keep: boolean
 }
 
@@ -271,7 +274,9 @@ function PhotoTab({ date, meal: initialMeal, onDone }: { date: string; meal: Mea
     setLoading(true); setError('')
     try {
       const r = await analyzePhoto(b64, hint)
-      setItems(r.items.map((i) => ({ ...i, keep: true })))
+      setItems(await Promise.all(r.items.map(async i => ({
+        ...i, keep: true, matches: await photoMatches(i.name), choice: 0,
+      }))))
       setSummary(r.summary ?? '')
       if (!r.items.length) setError('No food found in that photo.')
     } catch (e) {
@@ -293,7 +298,7 @@ function PhotoTab({ date, meal: initialMeal, onDone }: { date: string; meal: Mea
         id: `ai:${crypto.randomUUID()}`,
         source: 'ai',
         name: it.name,
-        per100: it.per100,
+        per100: fillMicros(it.per100, it.matches[it.choice]),
         servings: [],
         compounds: it.compounds,
         note: it.note,
@@ -348,7 +353,7 @@ function PhotoTab({ date, meal: initialMeal, onDone }: { date: string; meal: Mea
         <>
           {summary ? <div className="hint" style={{ marginBottom: 10 }}>{summary}</div> : null}
           {items.map((it, i) => {
-            const n = scale(it.per100, it.grams)
+            const n = scale(fillMicros(it.per100, it.matches[it.choice]), it.grams)
             const confColor = it.confidence >= 0.7 ? '#c6ff3d' : it.confidence >= 0.4 ? '#ffb547' : '#ff6b6b'
             return (
               <div className="photoitem" key={i} style={{ opacity: it.keep ? 1 : 0.4 }}>
@@ -370,6 +375,19 @@ function PhotoTab({ date, meal: initialMeal, onDone }: { date: string; meal: Mea
                   </button>
                 </div>
                 {it.compounds.length ? <div style={{ marginTop: 10 }}><CompoundChips ids={it.compounds} /></div> : null}
+                {it.matches.length ? (
+                  <label className="hint" style={{ display: 'block' }}>
+                    Micros from USDA: {it.matches[it.choice]?.name ?? 'None'}
+                    <select aria-label={'USDA match for ' + it.name} style={{ width: '100%', minHeight: 44 }}
+                      value={it.choice} onChange={e => {
+                        const choice = Number(e.target.value)
+                        setItems(items.map((item, j) => j === i ? { ...item, choice } : item))
+                      }}>
+                      {it.matches.map((food, index) => <option key={food.id} value={index}>{food.name}</option>)}
+                      <option value={-1}>Photo estimate only</option>
+                    </select>
+                  </label>
+                ) : <div className="hint">No USDA match available. Using photo estimate.</div>}
                 {it.note ? <div className="hint">{it.note}</div> : null}
               </div>
             )
