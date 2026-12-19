@@ -15,6 +15,7 @@ export interface LogEntry {
   at: string
   meal: Meal
   grams: number
+  doseNutrients?: Nutrients
   servingLabel?: string
   /** snapshot of the food so old logs never change if the database does */
   food: FoodItem
@@ -85,7 +86,7 @@ export async function logFood(food: FoodItem, grams: number, meal: Meal, date: s
 }
 
 export function entryNutrients(e: LogEntry): Nutrients {
-  return scale(e.food.per100, e.grams)
+  return e.doseNutrients ?? scale(e.food.per100, e.grams)
 }
 
 export function sumEntries(entries: LogEntry[]): Nutrients {
