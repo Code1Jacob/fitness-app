@@ -11,7 +11,7 @@ weigh-ins with 7-day average, weekly averages, JSON backup/restore, installable 
 
 ---
 
-## T1 · Full micronutrients for photo items · todo
+## T1 · Full micronutrients for photo items · done (#1)
 Photo AI estimates only a subset of micros. After analysis, match each item to the best USDA Foundation/SR Legacy
 food (via `/api/usda-search`) and fill any micronutrient the AI left blank, keeping the AI's calories and macros.
 - Show a small "micros from USDA: <food name>" line under each item; let the user pick a different match from the top 5.
@@ -32,7 +32,7 @@ check-in card on Today: "Last 2 weeks you averaged X kcal and moved Y lb/week. N
 - Store accepted adjustments in settings with history.
 - Acceptance: unit tests for the estimator with synthetic data (cut, maintain, gain).
 
-## T4 · Water and supplements · todo
+## T4 · Water and supplements · done (#2)
 Water: +8 oz / +16 oz quick buttons on Today, target from profile (3.0 L men / 2.2 L women + 0.5 L per training hour).
 Supplements: saved list (name, dose, nutrients per dose, e.g. creatine 5 g, vitamin D3 50 µg); one tap logs today's stack
 and its nutrients count toward the micro bars. Supplements can carry compounds (e.g. sucralose in a flavored powder).
