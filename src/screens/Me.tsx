@@ -87,7 +87,7 @@ export function Me() {
           <div className="empty">Server functions not reachable (normal when running locally).</div>
         ) : (
           <>
-            <div className="tgt"><div>Photo AI (Gemini)</div><div className="v" style={{ color: status.gemini ? 'var(--lime)' : 'var(--red)' }}>{status.gemini ? 'Connected' : 'Key missing'}</div></div>
+            <div className="tgt"><div>Photo AI</div><div className="v" style={{ color: status.gemini ? 'var(--lime)' : 'var(--red)' }}>{status.gemini ? (status.photo?.join(' → ') || 'Connected') : 'Key missing'}</div></div>
             <div className="tgt"><div>Food database (USDA)</div><div className="v" style={{ color: status.usda === 'own-key' ? 'var(--lime)' : 'var(--amber)' }}>{status.usda === 'own-key' ? 'Own key' : 'Demo key (low limit)'}</div></div>
             <div className="tgt"><div>Barcodes (Open Food Facts)</div><div className="v" style={{ color: 'var(--lime)' }}>No key needed</div></div>
           </>

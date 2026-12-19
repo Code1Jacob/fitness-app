@@ -36,7 +36,7 @@ Before you finish any task: `npm test && npm run build` must both succeed.
 | `api/*` | Server functions: USDA proxy, Gemini photo analysis, status |
 
 ## Rules
-1. **The repo is public. Never commit keys, tokens, `.env` files or Jacob's personal data** (weights, logs, lab results). Keys live only in Vercel environment variables: `GEMINI_API_KEY`, `USDA_API_KEY`.
+1. **The repo is public. Never commit keys, tokens, `.env` files or Jacob's personal data** (weights, logs, lab results). Keys live only in Vercel environment variables: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` (photo AI, any one works; optional `AI_PROVIDER` to force one first), `USDA_API_KEY`.
 2. `/api/*.ts` files must stay self-contained: no imports from `src/` or each other (Vercel bundles each file alone).
 3. Per-100 g nutrient values use the units in `NUTRIENTS` (`g`, `mg`, `µg`, `kcal`). Convert at the edges, never in UI code.
 4. Log entries store a **snapshot** of the food. Never mutate old entries when food data changes.

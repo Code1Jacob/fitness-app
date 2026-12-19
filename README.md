@@ -9,7 +9,7 @@ Personal nutrition, micronutrient and physique tracker. Installable iPhone web a
 
 ## Setup (Vercel)
 1. Import this repo in Vercel (framework: Vite).
-2. Environment variables: `GEMINI_API_KEY` (Google AI Studio, free tier) and `USDA_API_KEY` (api.data.gov, free).
+2. Environment variables: one photo AI key, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` (Google AI Studio has a free tier; with several, they are tried in that order), plus `USDA_API_KEY` (api.data.gov, free).
 3. Open the deployed URL in Safari on iPhone → Share → Add to Home Screen.
 
 ## Develop

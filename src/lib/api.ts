@@ -110,6 +110,7 @@ export async function analyzePhoto(imageBase64: string, hint: string): Promise<P
 
 export interface ApiStatus {
   gemini: boolean
+  photo?: string[]
   usda: 'own-key' | 'demo-key'
 }
 
