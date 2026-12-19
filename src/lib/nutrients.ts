@@ -103,6 +103,7 @@ export function fromGrams(valueG: number, unit: Unit): number {
 
 export function fmt(value: number | undefined, unit?: Unit): string {
   if (value === undefined || !Number.isFinite(value)) return '–'
+  if (value === 0) return unit ? `0 ${unit}` : '0'
   const v = Math.abs(value)
   const s = v >= 100 ? Math.round(value).toString() : v >= 10 ? value.toFixed(0) : v >= 1 ? value.toFixed(1) : value.toFixed(2)
   return unit ? `${s} ${unit}` : s

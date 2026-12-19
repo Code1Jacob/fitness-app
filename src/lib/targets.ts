@@ -28,7 +28,7 @@ export interface Profile {
 }
 
 export type Confidence = 'standard' | 'adjusted' | 'experimental' | 'lab'
-export type TargetKind = 'reach' | 'limit' | 'range'
+export type TargetKind = 'reach' | 'limit' | 'range' | 'track'
 
 export interface Target {
   key: NutrientKey
@@ -174,7 +174,7 @@ export function buildTargets(p: Profile): TargetSet {
   }
 
   t.caffeine = { key: 'caffeine', kind: 'limit', goal: 400, max: 400, confidence: 'standard', why: 'FDA: up to 400 mg a day is not generally linked to negative effects in healthy adults.' }
-  t.cholesterol = { key: 'cholesterol', kind: 'limit', goal: 300, max: 300, confidence: 'experimental', why: 'Tracked only. No official limit; 300 mg is the older guideline.' }
+  t.cholesterol = { key: 'cholesterol', kind: 'track', goal: 300, confidence: 'experimental', why: 'Tracked only, never flagged. There is no current official limit; 300 mg was the older guideline.' }
 
   // User or lab overrides win
   for (const [key, o] of Object.entries(p.overrides ?? {}) as [NutrientKey, NonNullable<Profile['overrides']>[NutrientKey]][]) {
@@ -194,11 +194,12 @@ export function buildTargets(p: Profile): TargetSet {
   return { bmr, tdee, targets: t }
 }
 
-export type Status = 'empty' | 'low' | 'close' | 'hit' | 'over'
+export type Status = 'empty' | 'low' | 'close' | 'hit' | 'over' | 'info'
 
 /** How a day's intake sits against a target, for coloring bars. */
 export function status(t: Target, value: number): Status {
   if (!value) return 'empty'
+  if (t.kind === 'track') return 'info'
   if (t.kind === 'limit') return value > (t.max ?? t.goal) ? 'over' : 'hit'
   if (t.max !== undefined && value > t.max) return 'over'
   if (t.kind === 'range' && t.min !== undefined) return value < t.min ? (value / t.min >= 0.75 ? 'close' : 'low') : 'hit'

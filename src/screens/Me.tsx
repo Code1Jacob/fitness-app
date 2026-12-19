@@ -61,7 +61,7 @@ export function Me() {
             <div className="tgt" key={n.key}>
               <div><b>{META[n.key].label}</b> <span className={`conf-${t.confidence}`} style={{ fontSize: 12 }}>· {CONF_LABEL[t.confidence]}</span></div>
               <div className="v num">
-                {t.kind === 'limit' ? '≤ ' : t.kind === 'range' ? `${fmt(t.min)}–` : ''}{fmt(t.kind === 'range' ? t.max : t.goal)} {n.unit}
+                {t.kind === 'limit' ? '≤ ' : t.kind === 'range' ? `${fmt(t.min)}–` : t.kind === 'track' ? 'track · ' : ''}{fmt(t.kind === 'range' ? t.max : t.goal)} {n.unit}
               </div>
               <div className="why">{t.why}</div>
             </div>

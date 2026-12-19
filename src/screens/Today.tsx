@@ -116,8 +116,8 @@ export function Today({ date, setDate, onAdd, onCheckin }: Props) {
                   <button className="micro" onClick={() => setOpenMicro(openMicro === k ? null : k)}>
                     <span className="name">{META[k].label}</span>
                     <Bar pct={t.kind === 'limit' ? v / (t.max ?? t.goal) : pct} color={STATUS_COLOR[st]} />
-                    <span className={`pct num ${st}`}>
-                      {t.kind === 'limit' ? `${fmt(v)}${META[k].unit === 'g' ? 'g' : ''}` : `${Math.round(pct * 100)}%`}
+                    <span className={`pct num st-${st}`}>
+                      {t.kind === 'limit' || t.kind === 'track' ? `${fmt(v)} ${META[k].unit}` : `${Math.round(pct * 100)}%`}
                     </span>
                   </button>
                   {openMicro === k ? <MicroWhy t={t} v={v} /> : null}
@@ -155,7 +155,7 @@ export function Today({ date, setDate, onAdd, onCheckin }: Props) {
                 <button className="entry" key={e.id} onClick={() => setEditing(e)}>
                   <div className="info">
                     <div className="t">{e.food.name}</div>
-                    <div className="s num">{e.servingLabel ?? `${fmt(e.grams)} g`} · P {fmt(n.protein)} · C {fmt(n.carbs)} · F {fmt(n.fat)}</div>
+                    <div className="s num">{e.servingLabel ?? `${fmt(e.grams)} g`} · P {fmt(n.protein ?? 0)} · C {fmt(n.carbs ?? 0)} · F {fmt(n.fat ?? 0)}</div>
                   </div>
                   <div className="k num">{fmt(n.kcal)}</div>
                 </button>

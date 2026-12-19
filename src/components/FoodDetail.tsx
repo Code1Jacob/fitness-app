@@ -47,7 +47,7 @@ export function FoodDetail({ food, date, meal: initialMeal, onClose, onDone, ent
 
   async function save() {
     if (!(grams > 0)) return
-    const label = options[idx].grams === 1 ? `${Math.round(grams)} g` : `${qty} × ${options[idx].label}`
+    const label = options[idx].grams === 1 ? `${Math.round(grams)} g` : qty === 1 ? options[idx].label : `${qty} × ${options[idx].label}`
     if (entry?.id) {
       await db.entries.update(entry.id, { grams, meal, servingLabel: label })
       toast('Updated')
@@ -110,7 +110,7 @@ export function FoodDetail({ food, date, meal: initialMeal, onClose, onDone, ent
 
       {coverage.length ? (
         <div className="card" style={{ padding: 14 }}>
-          <h2>Biggest micronutrient hits <small>% of your daily target</small></h2>
+          <h2>Top micros <small>% of daily target</small></h2>
           <div className="chips">
             {coverage.map((c) => (
               <span key={c.k} className="chip" style={c.pct >= 0.2 ? { borderColor: '#4a5d1c', color: '#dfff9a' } : undefined}>

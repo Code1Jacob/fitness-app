@@ -9,6 +9,7 @@ export const STATUS_COLOR: Record<Status, string> = {
   close: '#ffb547',
   hit: '#c6ff3d',
   over: '#ff4d4d',
+  info: '#a78bfa',
 }
 
 export function Ring({ value, goal, size = 148, stroke = 14 }: { value: number; goal: number; size?: number; stroke?: number }) {

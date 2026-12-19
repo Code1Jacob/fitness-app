@@ -1,32 +1,21 @@
-# React + TypeScript + Vite
+# Fuel
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal nutrition, micronutrient and physique tracker. Installable iPhone web app.
 
-Currently, two official plugins are available:
+- **Log food**: USDA search, barcode scan (Open Food Facts), meal photo AI (Gemini), quick add.
+- **Personal targets**: calories, macros and 30+ micronutrients tuned to body, training and goal, each with a confidence label.
+- **Food Detective**: notes sweeteners, additives and common triggers in everything eaten, plus daily check-ins and a pattern finder.
+- **Progress**: daily weigh-ins, 7-day average, weekly intake averages.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup (Vercel)
+1. Import this repo in Vercel (framework: Vite).
+2. Environment variables: `GEMINI_API_KEY` (Google AI Studio, free tier) and `USDA_API_KEY` (api.data.gov, free).
+3. Open the deployed URL in Safari on iPhone → Share → Add to Home Screen.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Develop
+```bash
+npm install
+npm test
+npm run build
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+See `AGENTS.md` for architecture and rules, `docs/BACKLOG.md` for the roadmap.

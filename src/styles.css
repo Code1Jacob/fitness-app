@@ -71,8 +71,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--lime); }
 .micro .name { font-size: 13px; color: #cfd5e2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .micro .track { height: 7px; }
 .micro .pct { font-size: 12px; text-align: right; color: var(--muted); }
-.micro .pct.hit { color: var(--lime); }
-.micro .pct.over { color: var(--red); }
+.micro .pct.st-hit { color: var(--lime); }
+.micro .pct.st-over { color: var(--red); }
+.micro .pct.st-info { color: var(--violet); }
 .legend { display: flex; gap: 12px; font-size: 11px; color: var(--faint); margin-top: 10px; flex-wrap: wrap; }
 .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 3px; margin-right: 4px; vertical-align: 0; }
 .score { display: flex; align-items: baseline; gap: 8px; }

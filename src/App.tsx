@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, requestPersistence, saveProfile, type Meal } from './lib/db'
 import { buildTargets, DEFAULT_PROFILE, type Profile } from './lib/targets'
@@ -7,10 +7,11 @@ import { guessMeal, todayStr } from './lib/util'
 import { Icon, Toast } from './components/ui'
 import { ProfileForm } from './components/ProfileForm'
 import { Today } from './screens/Today'
-import { AddFood } from './screens/AddFood'
 import { Detective } from './screens/Detective'
 import { Progress } from './screens/Progress'
 import { Me } from './screens/Me'
+
+const AddFood = lazy(() => import('./screens/AddFood').then((m) => ({ default: m.AddFood })))
 
 type Tab = 'today' | 'detective' | 'progress' | 'me'
 
@@ -77,7 +78,11 @@ export default function App() {
         </div>
       </nav>
 
-      {adding ? <AddFood date={date} meal={adding} onClose={() => { setAdding(null); setTab('today') }} /> : null}
+      {adding ? (
+        <Suspense fallback={<div className="panel"><div className="loading"><span className="spinner" /></div></div>}>
+          <AddFood date={date} meal={adding} onClose={() => { setAdding(null); setTab('today') }} />
+        </Suspense>
+      ) : null}
       {toastText ? <Toast text={toastText} onDone={clearToast} /> : null}
     </Ctx.Provider>
   )
