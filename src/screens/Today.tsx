@@ -1,3 +1,4 @@
+import { WaterStack } from './WaterStack'
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { MEALS, MEAL_LABEL, db, entryNutrients, sumEntries, type LogEntry, type Meal } from '../lib/db'
@@ -140,8 +141,10 @@ export function Today({ date, setDate, onAdd, onCheckin }: Props) {
         {compoundIds.length ? <CompoundChips ids={compoundIds} counts={counts} /> : <div className="empty">Sweeteners, additives and triggers you eat show up here.</div>}
       </div>
 
+      <WaterStack key={date} date={date} entries={entries} />
+
       {MEALS.map((m) => {
-        const list = entries.filter((e) => e.meal === m).sort((a, b) => a.at.localeCompare(b.at))
+        const list = entries.filter((e) => !e.doseNutrients && e.meal === m).sort((a, b) => a.at.localeCompare(b.at))
         const kcal = sumEntries(list).kcal ?? 0
         return (
           <div className="card meal" key={m}>
