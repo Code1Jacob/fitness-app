@@ -25,5 +25,8 @@ it('supplement-only days do not count as food-logged days for the detective', as
   const checkins = [{ date: '2026-02-01', ratings: { digestion: 1 }, updatedAt: '' }]
   // only a supplement that day: no usable check-in, so no leads even with a low rating
   expect(findLeads([dose], checkins, 1, 0)).toEqual([])
-  expect(findLeads([{ ...dose, doseNutrients: undefined, food: food(['dairy']) }], [...checkins, { date: '2026-02-05', ratings: { digestion: 5 }, updatedAt: '' }], 1, 0).length).toBeGreaterThanOrEqual(0)
+  // the same day with real food logged does produce a lead
+  const meal = { ...dose, doseNutrients: undefined, food: food(['dairy']) }
+  const clean = { ...meal, date: '2026-02-05', food: food([]) }
+  expect(findLeads([meal, clean], [...checkins, { date: '2026-02-05', ratings: { digestion: 5 }, updatedAt: '' }], 1, 0)[0].compound).toBe('dairy')
 })
