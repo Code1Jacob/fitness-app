@@ -1,11 +1,6 @@
 import { expect, it } from 'vitest'
-import { waterGoal, missingDoses } from './stack'
+import { missingDoses } from './stack'
 import { sumEntries } from './db'
-
-it('averages training across the week', () => {
-  expect(waterGoal({ sex: 'male', trainingDays: 0, sessionMinutes: 60 })).toBe(3)
-  expect(waterGoal({ sex: 'female', trainingDays: 7, sessionMinutes: 60 })).toBeCloseTo(2.7)
-})
 
 it('counts a dose once per day, preserving its nutrients and compounds', () => {
   const stack = [{ id: 'a', name: 'D3', dose: '1 tablet', nutrients: { vitD: 25 }, compounds: ['sucralose'] }]

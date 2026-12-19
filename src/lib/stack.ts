@@ -1,4 +1,3 @@
-import type { Profile } from './targets'
 import type { Nutrients } from './nutrients'
 import type { LogEntry } from './db'
 
@@ -8,11 +7,6 @@ export interface Supplement {
   dose: string
   nutrients: Nutrients
   compounds: string[]
-}
-
-export function waterGoal(p: Pick<Profile, 'sex' | 'trainingDays' | 'sessionMinutes'>) {
-  const base = p.sex === 'male' ? 3 : 2.2
-  return base + 0.5 * p.trainingDays * p.sessionMinutes / (60 * 7)
 }
 
 export function missingDoses(stack: Supplement[], entries: LogEntry[], date: string): LogEntry[] {
