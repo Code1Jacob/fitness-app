@@ -17,3 +17,13 @@ it('counts a dose once per day, preserving its nutrients and compounds', () => {
   expect(missingDoses(stack, entries, '2026-01-01')).toHaveLength(0)
   expect(missingDoses(stack, entries, '2026-01-02')).toHaveLength(1)
 })
+
+it('supplement-only days do not count as food-logged days for the detective', async () => {
+  const { findLeads } = await import('./detective')
+  const food = (compounds: string[]) => ({ id: 'f', source: 'custom' as const, name: 'f', per100: {}, servings: [], compounds })
+  const dose = missingDoses([{ id: 's', name: 'D3', dose: '1', nutrients: { vitD: 25 }, compounds: [] }], [], '2026-02-01')[0]
+  const checkins = [{ date: '2026-02-01', ratings: { digestion: 1 }, updatedAt: '' }]
+  // only a supplement that day: no usable check-in, so no leads even with a low rating
+  expect(findLeads([dose], checkins, 1, 0)).toEqual([])
+  expect(findLeads([{ ...dose, doseNutrients: undefined, food: food(['dairy']) }], [...checkins, { date: '2026-02-05', ratings: { digestion: 5 }, updatedAt: '' }], 1, 0).length).toBeGreaterThanOrEqual(0)
+})

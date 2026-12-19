@@ -27,7 +27,8 @@ export function exposuresByDate(entries: LogEntry[]): Map<string, Set<string>> {
 
 export function findLeads(entries: LogEntry[], checkins: Checkin[], minEach = 3, threshold = 0.75): Lead[] {
   const byDate = exposuresByDate(entries)
-  const loggedDates = new Set(byDate.keys())
+  // a day counts as logged only with real food, not just supplements
+  const loggedDates = new Set(entries.filter((e) => !e.doseNutrients).map((e) => e.date))
   // only use check-in days where food was logged that day or the day before
   const usable = checkins.filter((c) => loggedDates.has(c.date) || loggedDates.has(shiftDate(c.date, -1)))
   const allCompounds = new Set<string>()

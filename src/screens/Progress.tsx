@@ -37,7 +37,8 @@ export function Progress() {
     const end = shiftDate(todayStr(), -7 * w)
     const start = shiftDate(end, -6)
     const list = entries.filter((e) => e.date >= start && e.date <= end)
-    const loggedDays = new Set(list.map((e) => e.date)).size
+    // supplement-only days don't count as food-logged days
+    const loggedDays = new Set(list.filter((e) => !e.doseNutrients).map((e) => e.date)).size
     const tot = sumEntries(list)
     return {
       label: w === 0 ? 'This week' : w === 1 ? 'Last week' : `${w} weeks ago`,
